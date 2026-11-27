@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Démonstration de planification des interventions à domicile en Guadeloupe.">
+  <title>Coordination domicile — Planning</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="planning.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script src="december-solution.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="brand"><div class="brand-mark" data-icon="house"></div><div><strong>Coordination</strong><span>Aide à domicile</span></div></div>
+      <nav class="navigation">
+        <button type="button" class="nav-item" data-view="mois" aria-current="page"><span data-icon="calendar"></span>Planning</button>
+        <button type="button" class="nav-item" data-view="clients"><span data-icon="briefcase"></span>Clients</button>
+        <button type="button" class="nav-item" data-view="profiles"><span data-icon="users"></span>Intervenants</button>
+        <button type="button" class="nav-item" data-view="scenarios"><span data-icon="flask"></span>Scénarios</button>
+        <button type="button" class="nav-item" data-view="data"><span data-icon="database"></span>Données</button>
+      </nav>
+      <div class="sidebar-footer"><span class="workspace-icon" data-icon="pin"></span><div><strong>Guadeloupe</strong><span>Heure locale · UTC−4</span></div></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar"><div class="top-brand"><span data-icon="house"></span><strong>Coordination</strong></div><span class="local-badge"><span></span>Démonstration</span></header>
+      <main id="main"></main>
+    </div>
+  </div>
+  <dialog id="request-dialog" aria-labelledby="request-title"></dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title"></dialog>
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

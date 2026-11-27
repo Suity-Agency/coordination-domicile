@@ -1,0 +1,549 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Objectif de remplissage · Décembre 2026</title><style>:root {
+  color-scheme: light;
+  --canvas: #f7f8fc;
+  --paper: #fff;
+  --ink: #1c2235;
+  --muted: #5c657b;
+  --line: #e2e5ef;
+  --accent: #5145c5;
+  --accent-dark: #3e32a9;
+  --accent-soft: #edf0ff;
+  --success: #176047;
+  --success-soft: #e5f5ed;
+  --amber: #855014;
+  --amber-soft: #fff2df;
+  --radius: 14px;
+  font: 15px/1.45 Inter, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button, select, input { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+svg { display: block; width: 19px; height: 19px; flex: 0 0 auto; }
+[data-icon] { display: inline-flex; align-items: center; justify-content: center; }
+small { font-size: inherit; }
+
+.shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100dvh; }
+.sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: 26px 15px 19px; background: var(--paper); border-right: 1px solid var(--line); }
+.brand { display: flex; gap: 11px; align-items: center; margin: 0 5px 34px; }
+.brand-mark, .top-brand > [data-icon] { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: white; flex: 0 0 auto; }
+.brand strong, .sidebar-footer strong { display: block; font-size: 15px; font-weight: 740; letter-spacing: -.025em; }
+.brand div span, .sidebar-footer div span { display: block; color: var(--muted); font-size: 12px; }
+.navigation { display: grid; gap: 5px; }
+.nav-item { display: flex; width: 100%; align-items: center; gap: 11px; min-height: 45px; padding: 0 11px; border: 0; border-radius: 9px; color: #4d566c; background: transparent; text-align: left; font-size: 14px; font-weight: 640; }
+.nav-item:hover { background: #f5f6fa; }
+.nav-item[aria-current] { background: var(--accent-soft); color: var(--accent-dark); }
+.sidebar-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 15px 5px 0; border-top: 1px solid var(--line); }
+.sidebar-footer strong { font-size: 13px; }
+.workspace-icon { width: 34px; height: 34px; border-radius: 9px; background: #f0f1f7; color: #59647c; }
+.workspace-icon svg { width: 17px; height: 17px; }
+
+.workspace { min-width: 0; }
+.topbar, main { max-width: 1320px; margin-inline: auto; padding-inline: clamp(22px, 3.2vw, 48px); }
+.topbar { min-height: 56px; display: flex; align-items: center; justify-content: flex-end; }
+.top-brand { display: none; }
+main { padding-top: 8px; padding-bottom: 40px; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; flex-wrap: wrap; margin-bottom: 23px; }
+h1 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.07; letter-spacing: -.052em; font-weight: 750; }
+.page-heading p { margin-top: 7px; font-size: 14px; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.button, .icon-button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 9px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 13px; font-size: 13px; font-weight: 670; line-height: 1.25; }
+.button:hover:not(:disabled), .icon-button:hover { background: #f2f3fa; }
+.button svg { width: 17px; height: 17px; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.button.primary:hover:not(:disabled) { background: var(--accent-dark); }
+.button.subtle { background: var(--accent-soft); border-color: transparent; color: var(--accent-dark); }
+.button.subtle:hover:not(:disabled) { background: #e0e4ff; }
+.button.small { font-size: 12px; padding: 5px 10px; min-height: 36px; }
+.icon-button { width: 44px; padding: 0; color: var(--muted); }
+.icon-button svg { width: 17px; height: 17px; }
+.local-badge, .pill { display: inline-flex; width: fit-content; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; line-height: 1.2; font-size: 12px; font-weight: 690; }
+.local-badge { color: var(--accent-dark); background: var(--accent-soft); }
+.local-badge > span { width: 6px; height: 6px; border-radius: 50%; background: #7767df; }
+.pill.neutral { background: #edf0f6; color: #4c566d; }
+.pill.success { background: var(--success-soft); color: var(--success); }
+.pill.attention { background: var(--amber-soft); color: var(--amber); }
+.pill.accent { background: var(--accent-soft); color: var(--accent-dark); }
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 15px; }
+.period { display: flex; gap: 6px; }
+.month-picker, .scenario-picker { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 7px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+.month-picker select, .month-picker input, .scenario-picker select { border: 0; background: transparent; color: var(--ink); font-weight: 680; padding: 3px 4px; min-height: 36px; }
+.month-picker input { width: 67px; }
+.scenario-picker { gap: 7px; padding-inline: 10px; }
+.scenario-picker [data-icon], .scenario-picker > span { color: var(--muted); }
+.scenario-picker [data-icon] svg, .timezone svg { width: 16px; height: 16px; }
+.scenario-picker > span { font-size: 12px; }
+.scenario-picker select { font-size: 13px; max-width: 100%; }
+.timezone { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.metric, .panel { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.metric { display: flex; justify-content: space-between; gap: 8px; padding: 14px 16px; }
+.metric p { color: var(--muted); font-size: 13px; font-weight: 650; }
+.metric strong { display: block; margin: 3px 0 0; font-size: 32px; line-height: 1.13; letter-spacing: -.06em; }
+.metric small { color: var(--muted); font-size: 11px; }
+.tile-icon, .section-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--accent-dark); background: var(--accent-soft); flex: 0 0 auto; }
+.tile-icon svg, .section-icon svg { width: 17px; height: 17px; }
+.tile-icon.success { color: var(--success); background: var(--success-soft); }
+.tile-icon.attention { color: var(--amber); background: var(--amber-soft); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(262px, 310px); align-items: start; gap: 16px; }
+.stack { display: grid; gap: 13px; min-width: 0; }
+.panel-heading { min-height: 67px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 17px; }
+.panel-heading h2, .card h2 { font-size: 17px; letter-spacing: -.024em; line-height: 1.25; font-weight: 720; }
+.panel-heading p, .card p, .subtext { font-size: 13px; color: var(--muted); }
+.panel-heading p, .card-heading p { margin-top: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 3px; padding: 0 13px 10px; }
+.filters button { min-height: 39px; padding: 5px 10px; border: 0; border-radius: 8px; background: transparent; color: #4e5870; font-size: 13px; font-weight: 670; }
+.filters button:hover { background: #f3f4fa; }
+.filters button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-dark); }
+.panel-note, .no-results { padding: 12px 17px; color: var(--muted); font-size: 13px; background: #f8f9fd; }
+.no-results { min-height: 87px; border-radius: 0 0 var(--radius) var(--radius); border-top: 1px solid var(--line); }
+.date-row { border-top: 1px solid var(--line); }
+.date-summary { width: 100%; display: grid; grid-template-columns: minmax(121px, 1fr) minmax(112px, 1.1fr) auto 16px; gap: 10px; align-items: center; min-height: 66px; padding: 8px 16px; border: 0; background: transparent; color: var(--ink); text-align: left; }
+.date-row:last-child .date-summary { border-radius: 0 0 var(--radius) var(--radius); }
+.date-row:last-child .date-summary[aria-expanded='true'] { border-radius: 0; }
+.date-summary:hover, .date-summary[aria-expanded='true'] { background: #f7f8fe; }
+.date-summary[aria-expanded='true'] > [data-icon] { transform: rotate(180deg); }
+.date-summary > [data-icon] svg { width: 16px; height: 16px; color: var(--muted); }
+.date-label { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.date-number { display: grid; place-items: center; width: 39px; height: 39px; background: #f1f2f8; border-radius: 9px; flex: 0 0 auto; color: #3c4761; font-size: 17px; font-weight: 730; font-variant-numeric: tabular-nums; }
+.date-text, .date-visit strong { min-width: 0; font-size: 14px; font-weight: 700; }
+.date-visit strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.date-text small, .date-visit small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+.date-status .pill { white-space: nowrap; }
+.row-detail { padding: 12px 14px; background: #fafaff; border-top: 1px solid var(--line); }
+.date-row:last-child .row-detail { border-radius: 0 0 var(--radius) var(--radius); }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.option { min-width: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); padding: 11px; }
+.option.selected { border-color: #8dbda9; background: #f8fcfa; }
+.option-title { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 5px 8px; }
+.option-title strong, .option-title small { display: block; }
+.option-title strong { font-size: 14px; }
+.option-title small { color: var(--muted); font-size: 11px; }
+.qualification { display: flex; align-items: center; gap: 5px; color: var(--success); font-size: 12px; margin: 8px 0; }
+.qualification svg, .skills-list svg { width: 14px; height: 14px; }
+.route { font-size: 12px; }
+.route > div { border-top: 1px solid var(--line); padding: 6px 0; }
+.route dt { font-weight: 670; }
+.route dd { color: var(--muted); }
+.option .button { margin-top: 6px; }
+.route-line { margin-top: 6px; }
+.excluded { padding: 9px 2px 2px; font-size: 12px; color: var(--muted); }
+.excluded summary, .profile-availability summary { font-weight: 680; }
+.reject-list { margin: 6px 0 0; padding-left: 17px; color: var(--muted); font-size: 12px; }
+.reject-list li + li { margin-top: 4px; }
+.arbitration { padding: 1px 3px; font-size: 13px; }
+.arbitration h3 { font-size: 14px; font-weight: 720; }
+.arbitration p { margin-top: 7px; }
+
+.card { padding: 15px; }
+.card-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+.card .topline { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; }
+.card .topline + dl { margin-top: 10px; }
+.card .full { width: 100%; margin-top: 11px; }
+.facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; padding: 7px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { text-align: right; font-weight: 670; }
+.facts > div:last-child { border-bottom: 0; }
+.balance { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin-top: 8px; padding: 9px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-dark); font-size: 12px; }
+.balance strong { white-space: nowrap; font-size: 14px; }
+.scenario-note { display: flex; gap: 8px; align-items: start; padding: 10px; border-radius: 9px; background: var(--accent-soft); color: #423d6e; font-size: 12px; }
+.scenario-note svg { width: 16px; height: 16px; margin-top: 1px; }
+.review-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+.review-strip strong { display: block; font-size: 14px; }
+.review-strip p { color: var(--muted); font-size: 12px; }
+.empty { display: grid; justify-items: center; align-content: center; min-height: 260px; text-align: center; padding: 20px; }
+.empty h3 { font-size: 18px; letter-spacing: -.025em; margin: 10px 0 4px; }
+.empty p { max-width: 320px; color: var(--muted); font-size: 13px; }
+.empty .button { margin-top: 13px; }
+.empty-art { display: grid; place-items: center; width: 59px; height: 59px; border-radius: 15px; background: var(--accent-soft); color: var(--accent); }
+.empty-art svg { width: 27px; height: 27px; }
+
+.subgrid, .profile-grid { display: grid; gap: 13px; align-items: start; }
+.subgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.profile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.profile-title { display: flex; align-items: center; gap: 10px; }
+.avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; font-weight: 740; font-size: 14px; }
+.avatar.violet { color: #5543a4; background: #eee7fb; }
+.avatar.blue { color: #32548b; background: #e6eefb; }
+.avatar.peach { color: #883f29; background: #fdece5; }
+.skills-list { list-style: none; padding: 0; margin: 14px 0; font-size: 13px; }
+.skills-list li { display: flex; align-items: start; gap: 6px; }
+.skills-list li + li { margin-top: 6px; }
+.skills-list svg { color: var(--success); margin-top: 2px; }
+.skills-list small { display: block; color: var(--muted); font-size: 11px; }
+.profile-availability { border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; }
+.profile-availability summary { display: list-item; padding-block: 4px; }
+.profile-dates { margin-top: 5px; }
+.data-entry + .data-entry { margin-top: 12px; }
+.data-entry h2 { margin-bottom: 7px; }
+.data-entry pre { overflow: auto; margin: 5px 0; padding: 10px; border-radius: 7px; background: #f2f3f9; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+
+.benchmark-panel { margin-top: 14px; }
+.bench-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.bench-heading p { margin-top: 4px; }
+.bench-status { margin-top: 10px; }
+.bench-case { border-top: 1px solid var(--line); padding-block: 12px; }
+.bench-case:first-of-type { margin-top: 12px; }
+.bench-case h3 { font-size: 14px; }
+.bench-case details, .bench-case ul { font-size: 13px; color: var(--muted); }
+.bench-case details { margin-top: 5px; }
+.bench-case ul { padding-left: 18px; margin: 5px 0; }
+.bench-case li { margin-bottom: 4px; }
+.bench-case li > span { display: block; }
+
+.directory-toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.directory-toolbar > select, .directory-search { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); font-size: 13px; }
+.directory-search { display: flex; align-items: center; gap: 8px; flex: 1 1 250px; }
+.directory-search svg { width: 17px; height: 17px; color: var(--muted); }
+.directory-search input { flex: 1; width: 100%; min-width: 0; min-height: 40px; border: 0; background: transparent; color: var(--ink); }
+.directory-search input:focus-visible { outline-offset: 0; }
+.directory-count { color: var(--muted); font-size: 12px; margin: 10px 2px; }
+.directory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.directory-card { padding: 14px; }
+.directory-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 11px; }
+.directory-mark { display: inline-grid; place-items: center; width: 37px; height: 37px; border-radius: 10px; color: var(--accent-dark); background: var(--accent-soft); }
+.directory-mark.blue { background: #e6eefb; color: #32548b; }
+.directory-mark.green { background: var(--success-soft); color: var(--success); }
+.directory-mark.peach { background: var(--amber-soft); color: var(--amber); }
+.directory-location { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.directory-location svg { width: 14px; height: 14px; }
+.client-service { margin: 11px 0; }
+.month-day { margin-bottom: 8px; padding: 0 14px; }
+.month-day summary { cursor: pointer; padding: 14px 0; font-weight: 650; }
+.month-day summary small { color: var(--muted); margin-inline-start: 8px; }
+.month-day .catalog-slots { margin: 0 0 14px; }
+.month-tabs { margin-block: 18px 10px; flex-wrap: wrap; }
+.month-people { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,265px),1fr)); gap: 12px; }
+.month-deficit { font-size: 23px; font-weight: 650; margin-block: 14px 8px; }
+.month-deficit small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.staff-hours { background: var(--paper); border-block: 1px solid var(--line); padding: 10px 0 4px; margin: 12px 0; }
+.staff-hours h3 { font-size: 14px; margin: 0; }
+.staff-hours .facts { margin: 6px 0; }
+.client-list-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.client-list-heading .directory-count { margin: 0; }
+.client-pagination { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.client-pagination select { min-height: 44px; padding: 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; font: inherit; }
+.portfolio-balance { display: flex; justify-content: space-between; gap: 5px; color: var(--muted); font-size: 12px; }
+.portfolio-balance span:first-child { color: var(--accent-dark); font-weight: 690; }
+.directory-card progress { display: block; width: 100%; height: 5px; margin-top: 5px; accent-color: #9488db; }
+.directory-card .profile-availability { margin-top: 10px; }
+.catalog-detail h3 { font-size: 15px; margin-bottom: 5px; }
+.catalog-note { margin: 12px 0; }
+.catalog-slots { list-style: none; padding: 0; margin: 5px 0 0; }
+.catalog-slots li { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.catalog-slots li span { color: var(--muted); }
+.catalog-slots li .button { justify-self: start; }
+.suite-title { font-size: 18px; margin-bottom: 10px; letter-spacing: -.025em; }
+.baseline-suite { margin-top: 22px; }
+
+@media (max-width: 1180px) { .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+dialog { width: min(575px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--line); padding: 0; border-radius: var(--radius); color: var(--ink); }
+dialog::backdrop { background: #1b1c387a; }
+.dialog-heading, .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.dialog-heading h2 { font-size: 20px; letter-spacing: -.028em; }
+.dialog-actions { justify-content: flex-end; flex-wrap: wrap; border-bottom: 0; border-top: 1px solid var(--line); }
+.dialog-content { padding: 14px 16px; }
+.dialog-content > p { margin-bottom: 10px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.form-grid label { display: grid; gap: 4px; font-size: 12px; font-weight: 650; }
+.form-grid input, .form-grid select { min-width: 0; width: 100%; min-height: 42px; padding: 5px 7px; border: 1px solid #cbd1e1; border-radius: 8px; background: var(--paper); color: var(--ink); }
+.dialog-content .form-error { color: #963f28; margin: 10px 0 0; font-size: 13px; }
+.review-list { margin: 8px 0; padding-left: 17px; font-size: 13px; }
+.review-list li + li { margin-top: 5px; }
+.toast { position: fixed; right: 14px; bottom: 14px; max-width: calc(100vw - 28px); padding: 10px 13px; border-radius: 9px; background: #262448; color: #fff; font-size: 13px; z-index: 5; }
+
+@media (max-width: 1090px) {
+  .shell { grid-template-columns: 180px minmax(0, 1fr); }
+  .topbar, main { padding-inline: 22px; }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(228px, 261px); }
+  .date-summary { gap: 7px; padding-inline: 10px; }
+  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .stack.side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+@media (max-width: 780px) {
+  body { padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px)); }
+  .shell { display: block; min-height: 0; }
+  .sidebar { position: fixed; height: auto; inset: auto 0 0; z-index: 4; padding: 4px max(6px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); border: 0; border-top: 1px solid var(--line); }
+  .brand, .sidebar-footer { display: none; }
+  .navigation { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .nav-item { flex-direction: column; justify-content: center; gap: 3px; min-height: 53px; padding: 4px 1px; font-size: 11px; }
+  .topbar { min-height: 58px; justify-content: space-between; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .top-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: -.025em; }
+  .top-brand > [data-icon] { width: 30px; height: 30px; border-radius: 8px; }
+  .top-brand svg { width: 17px; height: 17px; }
+  main { padding-top: 19px; padding-bottom: 18px; }
+  .page-heading { margin-bottom: 16px; }
+  .toast { bottom: calc(69px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (max-width: 510px) {
+  .topbar, main { padding-inline: 12px; }
+  h1 { font-size: 32px; }
+  .page-heading { align-items: flex-start; gap: 10px; }
+  .page-heading p { margin-top: 4px; font-size: 13px; }
+  .toolbar { margin-bottom: 11px; }
+  .period { justify-content: space-between; width: 100%; }
+  .month-picker { justify-content: center; flex: 1; }
+  .scenario-picker { justify-content: flex-start; width: 100%; }
+  .scenario-picker select { flex: 1; min-width: 0; }
+  .metrics { gap: 6px; margin-bottom: 12px; }
+  .metric { border-radius: 10px; padding: 8px; }
+  .metric p { font-size: 11px; }
+  .metric strong { font-size: 25px; }
+  .metric small { display: block; font-size: 10px; }
+  .metric .tile-icon { display: none; }
+  .grid, .stack { gap: 10px; }
+  .stack.side, .subgrid, .profile-grid { grid-template-columns: 1fr; }
+  .directory-grid { grid-template-columns: 1fr; gap: 9px; }
+  .directory-search, .directory-toolbar > select { min-width: 0; }
+  .directory-toolbar > select { flex: 1 1 115px; max-width: 100%; }
+  .panel-heading { min-height: 59px; padding-inline: 11px; }
+  .filters { padding: 0 6px 6px; gap: 2px; }
+  .filters button { min-height: 44px; padding-inline: 7px; font-size: 12px; }
+  .date-summary { grid-template-columns: minmax(75px, 1fr) minmax(80px, 1fr) auto 13px; gap: 5px; padding: 7px 7px; min-height: 63px; }
+  .date-number { width: 31px; height: 34px; border-radius: 7px; font-size: 15px; }
+  .date-label { gap: 4px; }
+  .date-text, .date-visit strong { font-size: 12px; }
+  .date-text small, .date-visit small { font-size: 10px; }
+  .date-status .pill { padding: 5px 6px; font-size: 10px; }
+  .date-summary > [data-icon] svg { width: 13px; height: 13px; }
+  .row-detail { padding: 9px; }
+  .options { grid-template-columns: 1fr; }
+  .button.small { min-height: 44px; }
+  .review-strip { padding-inline: 11px; }
+  .form-grid input, .form-grid select { font-size: 16px; }
+}
+main{max-width:1150px;margin:auto}</style><main><h1>Objectif de remplissage · Décembre 2026</h1><p>Guadeloupe · 200 dossiers fictifs · Simulations soumises à validation</p><div class="metrics"><div class="metric"><div><p>Visites couvertes</p><strong>17,1 %</strong><small>112 sur 656</small></div><span class="tile-icon accent" data-icon="calendar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2m-8 3h2"></path></svg></span></div><div class="metric"><div><p>Objectifs horaires atteints</p><strong>95,6 %</strong><small>Heures engagées et proposées, limitées à l’objectif de chacun</small></div><span class="tile-icon success" data-icon="clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></div><div class="metric"><div><p>Salariés à leur objectif</p><strong>17 / 40</strong><small>107 h 20 à placer</small></div><span class="tile-icon attention" data-icon="users" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"></circle><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"></path></svg></span></div></div><section class="panel card"><h2>Écart à 100 %</h2><p>544 visites représentent 883 h 30 à couvrir. Les intervenants disposent encore de 160 h 05 avant leurs plafonds. Il manque au minimum <strong>723 h 25</strong> de capacité pour servir toute la demande.</p>
+    <p><strong>30 intervenants sur 40</strong> reçoivent au moins une nouvelle visite. Le maximum vérifié est de 30 avec les secteurs et plages actuels.</p>
+    <p>Les soldes de certains contrats clients laissent également 66 h de demande à financer. Cet écart peut concerner les mêmes visites.</p>
+    <p>Même en donnant la priorité aux heures des salariés et en réorganisant toutes les visites, le meilleur calcul laisse <strong>106 h 50</strong> à atteindre sur leurs objectifs actuels.</p>
+    <details><summary>Motifs principaux des 544 visites ouvertes</summary><ul><li>Plafond salarié · 211</li><li>Qualification ou expérience · 131</li><li>Disponibilité insuffisante · 130</li><li>Solde client insuffisant · 43</li><li>Accès au site · 16</li><li>Trajet trop long · 8</li><li>Équipe incomplète · 4</li><li>Échéance incompatible · 1</li></ul></details></section>
+    <h2 class="suite-title">Ajustements à soumettre au responsable</h2><p class="subtext">Chaque simulation part des mêmes 112 visites proposées, aux horaires et avec les intervenants du brouillon. Comparez les gains séparément.</p>
+    <div class="subgrid"><section class="panel card"><h3>Combiner les mesures avec les 40 intervenants</h3>
+    <p><strong>+25 visites · 20,9 % de couverture</strong></p><p>Simuler ensemble les plages clients, les disponibilités, les secteurs voisins, les permanences du matin aux Saintes et la délivrance des badges de site.</p>
+    <p>137 visites proposées · 519 à couvrir. 33 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 79 h 50.</p>
+    <details><summary>Les 7 intervenants sans nouvelle visite dans cette simulation</summary><ul class="catalog-slots"><li><strong>INT-117 · Lina Florestan</strong><span>8 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>34 visites ouvertes dans les secteurs déclarés, dont 6 compatibles avec la qualification et l’expérience.</p>
+    <p>Solde client insuffisant (5) · Échéance incompatible (1)</p>
+    </details></li><li><strong>INT-120 · Samy Briseline</strong><span>11 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>173 visites ouvertes dans les secteurs déclarés, dont 0 compatibles avec la qualification et l’expérience.</p>
+    <p>Rechercher dans ce secteur une demande correspondant aux compétences vérifiées de cet intervenant.</p>
+    </details></li><li><strong>INT-121 · Léa Morivon</strong><span>2 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>42 visites ouvertes dans les secteurs déclarés, dont 0 compatibles avec la qualification et l’expérience.</p>
+    <p>Rechercher dans ce secteur une demande correspondant aux compétences vérifiées de cet intervenant.</p>
+    </details></li><li><strong>INT-127 · Noham Veloria</strong><span>8 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>307 visites ouvertes dans les secteurs déclarés, dont 1 compatibles avec la qualification et l’expérience.</p>
+    <p>Trajet trop long (1)</p>
+    </details></li><li><strong>INT-128 · Ysaline Anseval</strong><span>9 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>173 visites ouvertes dans les secteurs déclarés, dont 5 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (4) · Solde client insuffisant (1)</p>
+    </details></li><li><strong>INT-134 · Amaya Soléman</strong><span>5 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>173 visites ouvertes dans les secteurs déclarés, dont 0 compatibles avec la qualification et l’expérience.</p>
+    <p>Rechercher dans ce secteur une demande correspondant aux compétences vérifiées de cet intervenant.</p>
+    </details></li><li><strong>INT-135 · Rémi Savéline</strong><span>6 h à placer</span><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>307 visites ouvertes dans les secteurs déclarés, dont 5 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (5)</p>
+    </details></li></ul></details>
+    <details open=""><summary>Voir les 25 visites et les accords à obtenir</summary><ul class="catalog-slots"><li><strong>1 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>3 décembre · C-16 · Anse-Bertrand</strong><span>Aide aux gestes du quotidien · 07:59–08:59 · INT-102</span><span>Accord de INT-102 pour le secteur de la visite.</span></li><li><strong>8 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>11 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:33–08:33 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>15 décembre · C-91 · Sainte-Rose</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>15 décembre · C-35 · Terre-de-Bas</strong><span>Accompagnement aux courses · 08:30–10:00 · INT-122</span><span>Confirmer avec INT-122 le changement de plage de travail.</span></li><li><strong>15 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:06–10:06 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>15 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-109</span><span>Accord de INT-109 pour le secteur de la visite.</span></li><li><strong>16 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>17 décembre · C-52 · Saint-Louis</strong><span>Entretien du linge · 11:30–13:00 · INT-105</span><span>Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</span></li><li><strong>18 décembre · C-99 · Terre-de-Bas</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>22 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:01–10:01 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>23 décembre · C-193 · Le Moule</strong><span>Installation d’un forum communal · 07:00–09:00 · INT-111 + INT-139</span><span>Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</span></li><li><strong>23 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 07:54–08:54 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>23 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>25 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>25 décembre · C-99 · Terre-de-Bas</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>29 décembre · C-86 · Saint-Claude</strong><span>Aide aux gestes du quotidien · 07:53–08:53 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>29 décembre · C-35 · Terre-de-Bas</strong><span>Accompagnement aux courses · 08:30–10:00 · INT-122</span><span>Confirmer avec INT-122 le changement de plage de travail.</span></li><li><strong>29 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:00–10:00 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>30 décembre · C-193 · Le Moule</strong><span>Installation d’un forum communal · 06:58–08:58 · INT-111 + INT-139</span><span>Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</span></li><li><strong>30 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 07:57–08:57 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>30 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>31 décembre · C-103 · Lamentin</strong><span>Ménage du domicile · 06:55–08:55 · INT-104</span><span>Accord du client pour avancer le début de la plage. Accord de INT-104 pour le secteur de la visite. Confirmer avec INT-104 le changement de plage de travail.</span></li><li><strong>31 décembre · C-52 · Saint-Louis</strong><span>Entretien du linge · 11:30–13:00 · INT-105</span><span>Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</span></li></ul></details></section><section class="panel card"><h3>Proposer des matinées et des accès de site</h3>
+    <p><strong>+9 visites · 18,4 % de couverture</strong></p><p>Aux Saintes, proposer à INT-122 et INT-130 de déplacer les permanences du mardi et du vendredi de 12 h 30–17 h 30 à 7 h–12 h. Vérifier auprès des sites si INT-111, INT-128 et INT-135 peuvent obtenir leur badge. Chaque accès doit être délivré avant la visite.</p>
+    <p>121 visites proposées · 535 à couvrir. 33 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 89 h 50.</p>
+    
+    <details><summary>Voir les 9 visites et les accords à obtenir</summary><ul class="catalog-slots"><li><strong>15 décembre · C-35 · Terre-de-Bas</strong><span>Accompagnement aux courses · 08:30–10:00 · INT-122</span><span>Confirmer avec INT-122 le changement de plage de travail.</span></li><li><strong>15 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:36–10:36 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>16 décembre · C-193 · Le Moule</strong><span>Installation d’un forum communal · 07:28–09:28 · INT-111 + INT-139</span><span>Obtenir et vérifier le badge de site de INT-111.</span></li><li><strong>18 décembre · C-99 · Terre-de-Bas</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>22 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:31–10:31 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>25 décembre · C-99 · Terre-de-Bas</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>29 décembre · C-35 · Terre-de-Bas</strong><span>Accompagnement aux courses · 08:30–10:00 · INT-122</span><span>Confirmer avec INT-122 le changement de plage de travail.</span></li><li><strong>29 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:30–10:30 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>30 décembre · C-193 · Le Moule</strong><span>Installation d’un forum communal · 07:28–09:28 · INT-111 + INT-139</span><span>Obtenir et vérifier le badge de site de INT-111.</span></li></ul></details></section><section class="panel card"><h3>Combiner les mesures et le renfort</h3>
+    <p><strong>+49 visites · 24,5 % de couverture</strong></p><p>Ajouter aux mesures proposées pour les 40 intervenants un renfort de 35 h basé à Petit-Bourg, qualifié en entretien et repas, disponible du lundi au samedi de 7 h à 16 h 30.</p>
+    <p>161 visites proposées · 495 à couvrir. 33 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 79 h 50.</p>
+    
+    <details><summary>Voir les 49 visites et les accords à obtenir</summary><ul class="catalog-slots"><li><strong>1 décembre · C-179 · Capesterre-Belle-Eau</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>1 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>2 décembre · C-164 · Basse-Terre</strong><span>Préparation du déjeuner · 10:45–12:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>2 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 10:18–11:33 · INT-109</span><span>Accord de INT-109 pour le secteur de la visite.</span></li><li><strong>3 décembre · C-31 · Morne-à-l’Eau</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-102</span><span>Accord de INT-102 pour le secteur de la visite.</span></li><li><strong>3 décembre · C-83 · Capesterre-Belle-Eau</strong><span>Ménage du domicile · 10:00–12:00 · INT-104</span><span>Accord de INT-104 pour le secteur de la visite.</span></li><li><strong>4 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 08:00–10:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>5 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>7 décembre · C-24 · Deshaies</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>8 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>8 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>9 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 10:45–12:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>11 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:33–08:33 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>11 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 07:58–09:58 · REN-01</span><span>Accord du client pour avancer le début de la plage. Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>12 décembre · C-54 · Saint-Claude</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>14 décembre · C-49 · Pointe-Noire</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>15 décembre · C-91 · Sainte-Rose</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>15 décembre · C-35 · Terre-de-Bas</strong><span>Accompagnement aux courses · 08:30–10:00 · INT-122</span><span>Confirmer avec INT-122 le changement de plage de travail.</span></li><li><strong>15 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:06–10:06 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>15 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>16 décembre · C-108 · Petit-Bourg</strong><span>Ménage du domicile · 07:13–09:13 · REN-01</span><span>Accord du client pour avancer le début de la plage. Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>16 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 10:45–12:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>16 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>17 décembre · C-52 · Saint-Louis</strong><span>Entretien du linge · 11:30–13:00 · INT-105</span><span>Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</span></li><li><strong>18 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 07:58–09:58 · REN-01</span><span>Accord du client pour avancer le début de la plage. Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>18 décembre · C-99 · Terre-de-Bas</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>19 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>21 décembre · C-29 · Gourbeyre</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>22 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:01–10:01 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>22 décembre · C-179 · Capesterre-Belle-Eau</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>23 décembre · C-193 · Le Moule</strong><span>Installation d’un forum communal · 07:00–09:00 · INT-111 + INT-139</span><span>Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</span></li><li><strong>23 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 07:54–08:54 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>23 décembre · C-108 · Petit-Bourg</strong><span>Ménage du domicile · 07:09–09:09 · REN-01</span><span>Accord du client pour avancer le début de la plage. Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>23 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 10:45–12:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>23 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>25 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>25 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 08:03–10:03 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>25 décembre · C-99 · Terre-de-Bas</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>26 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>28 décembre · C-49 · Pointe-Noire</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>29 décembre · C-86 · Saint-Claude</strong><span>Aide aux gestes du quotidien · 07:53–08:53 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>29 décembre · C-35 · Terre-de-Bas</strong><span>Accompagnement aux courses · 08:30–10:00 · INT-122</span><span>Confirmer avec INT-122 le changement de plage de travail.</span></li><li><strong>29 décembre · C-158 · Terre-de-Haut</strong><span>Ménage du domicile · 08:00–10:00 · INT-130</span><span>Confirmer avec INT-130 le changement de plage de travail.</span></li><li><strong>29 décembre · C-179 · Capesterre-Belle-Eau</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>30 décembre · C-193 · Le Moule</strong><span>Installation d’un forum communal · 06:58–08:58 · INT-111 + INT-139</span><span>Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</span></li><li><strong>30 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 07:57–08:57 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>30 décembre · C-164 · Basse-Terre</strong><span>Préparation du déjeuner · 10:45–12:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>30 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>31 décembre · C-52 · Saint-Louis</strong><span>Entretien du linge · 11:30–13:00 · INT-105</span><span>Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</span></li></ul></details></section><section class="panel card"><h3>Élargir les secteurs de tournée</h3>
+    <p><strong>+14 visites · 19,2 % de couverture</strong></p><p>Demander aux intervenants concernés s’ils acceptent un secteur voisin relié par la route. Les durées de trajet et les disponibilités sont vérifiées pour chaque passage.</p>
+    <p>126 visites proposées · 530 à couvrir. 30 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 98 h 20.</p>
+    
+    <details><summary>Voir les 14 visites et les accords à obtenir</summary><ul class="catalog-slots"><li><strong>1 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>3 décembre · C-26 · Petit-Canal</strong><span>Aide aux gestes du quotidien · 07:36–08:36 · INT-102</span><span>Accord de INT-102 pour le secteur de la visite.</span></li><li><strong>8 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>11 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:33–08:33 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>15 décembre · C-91 · Sainte-Rose</strong><span>Aide aux gestes du quotidien · 07:49–08:49 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>15 décembre · C-50 · Les Abymes</strong><span>Accompagnement aux courses · 09:30–11:00 · INT-136</span><span>Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>15 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-109</span><span>Accord de INT-109 pour le secteur de la visite.</span></li><li><strong>22 décembre · C-50 · Les Abymes</strong><span>Accompagnement aux courses · 09:30–11:00 · INT-136</span><span>Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>23 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 08:24–09:24 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>25 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:34–08:34 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>29 décembre · C-86 · Saint-Claude</strong><span>Aide aux gestes du quotidien · 08:23–09:23 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>29 décembre · C-50 · Les Abymes</strong><span>Accompagnement aux courses · 09:30–11:00 · INT-136</span><span>Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>30 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 08:27–09:27 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>31 décembre · C-103 · Lamentin</strong><span>Ménage du domicile · 08:00–10:00 · INT-104</span><span>Accord de INT-104 pour le secteur de la visite.</span></li></ul></details></section><section class="panel card"><h3>Mobiliser un renfort en Basse-Terre</h3>
+    <p><strong>+24 visites · 20,7 % de couverture</strong></p><p>Simuler un renfort de 35 h sur le mois, basé à Petit-Bourg, disponible du lundi au samedi de 7 h à 16 h 30, avec 36 mois d’expérience vérifiée en entretien du domicile et préparation de repas.</p>
+    <p>136 visites proposées · 520 à couvrir. 30 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 107 h 20.</p>
+    
+    <details><summary>Voir les 24 visites et les accords à obtenir</summary><ul class="catalog-slots"><li><strong>1 décembre · C-179 · Capesterre-Belle-Eau</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>2 décembre · C-118 · Saint-Claude</strong><span>Ménage du domicile · 08:00–10:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>2 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 10:45–12:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>4 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 08:00–10:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>5 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>7 décembre · C-49 · Pointe-Noire</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>8 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>9 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>11 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 08:00–10:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>12 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>14 décembre · C-49 · Pointe-Noire</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>15 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>16 décembre · C-118 · Saint-Claude</strong><span>Ménage du domicile · 08:27–10:27 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>16 décembre · C-164 · Basse-Terre</strong><span>Préparation du déjeuner · 10:44–11:59 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>17 décembre · C-103 · Lamentin</strong><span>Ménage du domicile · 08:00–10:00 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>19 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>21 décembre · C-39 · Lamentin</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>22 décembre · C-179 · Capesterre-Belle-Eau</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>23 décembre · C-169 · Baillif</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>25 décembre · C-73 · Baillif</strong><span>Ménage du domicile · 08:03–10:03 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>26 décembre · C-74 · Vieux-Habitants</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>28 décembre · C-49 · Pointe-Noire</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>29 décembre · C-179 · Capesterre-Belle-Eau</strong><span>Préparation du déjeuner · 09:30–10:45 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li><li><strong>30 décembre · C-164 · Basse-Terre</strong><span>Préparation du déjeuner · 10:28–11:43 · REN-01</span><span>Confirmer la mobilisation et les qualifications du renfort.</span></li></ul></details></section><section class="panel card"><h3>Combiner les trois ajustements</h3>
+    <p><strong>+16 visites · 19,5 % de couverture</strong></p><p>Recueillir les accords des clients et des intervenants indiqués pour chaque visite supplémentaire. Les gains des mesures se recoupent.</p>
+    <p>128 visites proposées · 528 à couvrir. 30 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 97 h 20.</p>
+    
+    <details><summary>Voir les 16 visites et les accords à obtenir</summary><ul class="catalog-slots"><li><strong>1 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>3 décembre · C-16 · Anse-Bertrand</strong><span>Aide aux gestes du quotidien · 07:59–08:59 · INT-102</span><span>Accord de INT-102 pour le secteur de la visite.</span></li><li><strong>8 décembre · C-188 · Le Gosier</strong><span>Accueil d’une permanence associative · 08:30–10:30 · INT-106</span><span>Accord de INT-106 pour le secteur de la visite.</span></li><li><strong>11 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:33–08:33 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite.</span></li><li><strong>15 décembre · C-91 · Sainte-Rose</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>15 décembre · C-174 · Bouillante</strong><span>Préparation du déjeuner · 09:30–10:45 · INT-109</span><span>Accord de INT-109 pour le secteur de la visite.</span></li><li><strong>16 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>17 décembre · C-52 · Saint-Louis</strong><span>Entretien du linge · 11:30–13:00 · INT-105</span><span>Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</span></li><li><strong>23 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 07:54–08:54 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>23 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>25 décembre · C-166 · Sainte-Anne</strong><span>Aide aux gestes du quotidien · 07:30–08:30 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>29 décembre · C-86 · Saint-Claude</strong><span>Aide aux gestes du quotidien · 07:53–08:53 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>30 décembre · C-61 · Gourbeyre</strong><span>Aide aux gestes du quotidien · 07:57–08:57 · INT-103</span><span>Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</span></li><li><strong>30 décembre · C-92 · Le Gosier</strong><span>Entretien du linge · 11:30–13:00 · INT-136</span><span>Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</span></li><li><strong>31 décembre · C-103 · Lamentin</strong><span>Ménage du domicile · 06:55–08:55 · INT-104</span><span>Accord du client pour avancer le début de la plage. Accord de INT-104 pour le secteur de la visite. Confirmer avec INT-104 le changement de plage de travail.</span></li><li><strong>31 décembre · C-52 · Saint-Louis</strong><span>Entretien du linge · 11:30–13:00 · INT-105</span><span>Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</span></li></ul></details></section><section class="panel card"><h3>Avancer certains passages</h3>
+    <p><strong>+0 visites · 17,1 % de couverture</strong></p><p>Proposer aux particuliers de commencer le ménage ou le linge jusqu’à 90 minutes plus tôt, à partir de 6 h 30. La date et l’heure limite de fin restent celles du contrat.</p>
+    <p>112 visites proposées · 544 à couvrir. 30 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 107 h 20.</p>
+    
+    <p>Aucun gain avec cet ajustement seul.</p></section><section class="panel card"><h3>Assouplir certaines disponibilités</h3>
+    <p><strong>+0 visites · 17,1 % de couverture</strong></p><p>Demander une plage élargie d’au plus une heure à chaque extrémité des journées déjà disponibles, entre 6 h 30 et 19 h. Les engagements déjà datés et les jours d’absence sont conservés.</p>
+    <p>112 visites proposées · 544 à couvrir. 30 des 40 intervenants actuels reçoivent une nouvelle visite. Écart restant aux objectifs individuels · 107 h 20.</p>
+    
+    <p>Aucun gain avec cet ajustement seul.</p></section></div>
+    <section class="panel card"><h2>Besoins ouverts les plus importants en heures</h2><ul class="catalog-slots"><li><strong>Basse-Terre · Entretien à domicile</strong><span>50 visites · 100 h demandées</span></li><li><strong>Basse-Terre · Accompagnement aux courses</strong><span>49 visites · 73 h 30 demandées</span></li><li><strong>Basse-Terre · Entretien du linge</strong><span>45 visites · 67 h 30 demandées</span></li><li><strong>Basse-Terre · Préparation de repas</strong><span>51 visites · 63 h 45 demandées</span></li><li><strong>Basse-Terre · Aide à domicile diplômée</strong><span>39 visites · 39 h 30 demandées</span></li></ul></section><h2>Solde des 40 intervenants du brouillon</h2><p class="directory-count">Après propositions · 107 h 20 pour atteindre les objectifs individuels · 160 h 05 de marge cumulée avant les plafonds.</p><div class="month-people"><section class="panel card"><div class="topline"><strong>Maëlia Vernel</strong><small>INT-101</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 60 h</dd></div><div><dt>Déjà engagé</dt><dd>58 h</dd></div><div><dt>Propositions du mois</dt><dd>2 h</dd></div>
+      <div><dt>Total après projet</dt><dd>60 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Théo Sorlane</strong><small>INT-102</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 74 h</dd></div><div><dt>Déjà engagé</dt><dd>69 h</dd></div><div><dt>Propositions du mois</dt><dd>4 h</dd></div>
+      <div><dt>Total après projet</dt><dd>73 h</dd></div><div><dt>Marge avant plafond</dt><dd>1 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Nina Clairac</strong><small>INT-103</small></div>
+      <p class="month-deficit">2 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 52 h</dd></div><div><dt>Déjà engagé</dt><dd>44 h</dd></div><div><dt>Propositions du mois</dt><dd>2 h</dd></div>
+      <div><dt>Total après projet</dt><dd>46 h</dd></div><div><dt>Marge avant plafond</dt><dd>6 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>56 visites ouvertes dans les secteurs déclarés, dont 9 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (9)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>11 décembre · C-166 · 07:33–08:33 · Accord de INT-103 pour le secteur de la visite.</li><li>15 décembre · C-91 · 07:30–08:30 · Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</li><li>23 décembre · C-61 · 07:54–08:54 · Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</li><li>25 décembre · C-166 · 07:30–08:30 · Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</li><li>29 décembre · C-86 · 07:53–08:53 · Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</li><li>30 décembre · C-61 · 07:57–08:57 · Accord de INT-103 pour le secteur de la visite. Confirmer avec INT-103 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Milan Roséval</strong><small>INT-104</small></div>
+      <p class="month-deficit">2 h 20 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>60 h 40</dd></div><div><dt>Propositions du mois</dt><dd>1 h</dd></div>
+      <div><dt>Total après projet</dt><dd>61 h 40</dd></div><div><dt>Marge avant plafond</dt><dd>2 h 20</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>56 visites ouvertes dans les secteurs déclarés, dont 11 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (11)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>31 décembre · C-103 · 06:55–08:55 · Accord du client pour avancer le début de la plage. Accord de INT-104 pour le secteur de la visite. Confirmer avec INT-104 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Éva Montélys</strong><small>INT-105</small></div>
+      <p class="month-deficit">1 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 62 h</dd></div><div><dt>Déjà engagé</dt><dd>54 h</dd></div><div><dt>Propositions du mois</dt><dd>5 h</dd></div>
+      <div><dt>Total après projet</dt><dd>59 h</dd></div><div><dt>Marge avant plafond</dt><dd>3 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>44 visites ouvertes dans les secteurs déclarés, dont 10 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (5) · Solde client insuffisant (5)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>17 décembre · C-52 · 11:30–13:00 · Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</li><li>31 décembre · C-52 · 11:30–13:00 · Accord du client pour avancer le début de la plage. Confirmer avec INT-105 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Sohan Lorizon</strong><small>INT-106</small></div>
+      <p class="month-deficit">6 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 76 h</dd></div><div><dt>Déjà engagé</dt><dd>65 h</dd></div><div><dt>Propositions du mois</dt><dd>1 h</dd></div>
+      <div><dt>Total après projet</dt><dd>66 h</dd></div><div><dt>Marge avant plafond</dt><dd>10 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>306 visites ouvertes dans les secteurs déclarés, dont 5 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (5)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>1 décembre · C-188 · 08:30–10:30 · Accord de INT-106 pour le secteur de la visite.</li><li>8 décembre · C-188 · 08:30–10:30 · Accord de INT-106 pour le secteur de la visite.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Anaïs Miréole</strong><small>INT-107</small></div>
+      <p class="month-deficit">0 h 30 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 48 h</dd></div><div><dt>Déjà engagé</dt><dd>40 h</dd></div><div><dt>Propositions du mois</dt><dd>7 h 30</dd></div>
+      <div><dt>Total après projet</dt><dd>47 h 30</dd></div><div><dt>Marge avant plafond</dt><dd>0 h 30</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>44 visites ouvertes dans les secteurs déclarés, dont 8 compatibles avec la qualification et l’expérience.</p>
+    <p>Plafond salarié (7) · Solde client insuffisant (1)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Jules Maréval</strong><small>INT-108</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 66 h</dd></div><div><dt>Déjà engagé</dt><dd>55 h</dd></div><div><dt>Propositions du mois</dt><dd>9 h 30</dd></div>
+      <div><dt>Total après projet</dt><dd>64 h 30</dd></div><div><dt>Marge avant plafond</dt><dd>1 h 30</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Inès Beloria</strong><small>INT-109</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>50 h</dd></div><div><dt>Propositions du mois</dt><dd>12 h 15</dd></div>
+      <div><dt>Total après projet</dt><dd>62 h 15</dd></div><div><dt>Marge avant plafond</dt><dd>1 h 45</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Naël Dorcéan</strong><small>INT-110</small></div>
+      <p class="month-deficit">9 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 72 h</dd></div><div><dt>Déjà engagé</dt><dd>61 h</dd></div><div><dt>Propositions du mois</dt><dd>2 h</dd></div>
+      <div><dt>Total après projet</dt><dd>63 h</dd></div><div><dt>Marge avant plafond</dt><dd>9 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>55 visites ouvertes dans les secteurs déclarés, dont 11 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (10) · Solde client insuffisant (1)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Lise Clairéon</strong><small>INT-111</small></div>
+      <p class="month-deficit">2 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 50 h</dd></div><div><dt>Déjà engagé</dt><dd>46 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>46 h</dd></div><div><dt>Marge avant plafond</dt><dd>4 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>55 visites ouvertes dans les secteurs déclarés, dont 6 compatibles avec la qualification et l’expérience.</p>
+    <p>Accès au site (5) · Solde client insuffisant (1)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>23 décembre · C-193 · 07:00–09:00 · Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</li><li>30 décembre · C-193 · 06:58–08:58 · Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Loïc Valmène</strong><small>INT-112</small></div>
+      <p class="month-deficit">1 h 30 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 68 h</dd></div><div><dt>Déjà engagé</dt><dd>61 h</dd></div><div><dt>Propositions du mois</dt><dd>1 h 30</dd></div>
+      <div><dt>Total après projet</dt><dd>62 h 30</dd></div><div><dt>Marge avant plafond</dt><dd>5 h 30</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>55 visites ouvertes dans les secteurs déclarés, dont 5 compatibles avec la qualification et l’expérience.</p>
+    <p>Accès au site (5)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Alix Floréval</strong><small>INT-113</small></div>
+      <p class="month-deficit">0 h 15 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 60 h</dd></div><div><dt>Déjà engagé</dt><dd>56 h</dd></div><div><dt>Propositions du mois</dt><dd>3 h 45</dd></div>
+      <div><dt>Total après projet</dt><dd>59 h 45</dd></div><div><dt>Marge avant plafond</dt><dd>0 h 15</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>262 visites ouvertes dans les secteurs déclarés, dont 55 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (25) · Plafond salarié (24) · Solde client insuffisant (6)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Émile Sabloria</strong><small>INT-114</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 74 h</dd></div><div><dt>Déjà engagé</dt><dd>67 h</dd></div><div><dt>Propositions du mois</dt><dd>7 h</dd></div>
+      <div><dt>Total après projet</dt><dd>74 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Yuna Nérivage</strong><small>INT-115</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 52 h</dd></div><div><dt>Déjà engagé</dt><dd>42 h</dd></div><div><dt>Propositions du mois</dt><dd>10 h</dd></div>
+      <div><dt>Total après projet</dt><dd>52 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Lenny Oréline</strong><small>INT-116</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>57 h</dd></div><div><dt>Propositions du mois</dt><dd>7 h</dd></div>
+      <div><dt>Total après projet</dt><dd>64 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Lina Florestan</strong><small>INT-117</small></div>
+      <p class="month-deficit">8 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 62 h</dd></div><div><dt>Déjà engagé</dt><dd>52 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>52 h</dd></div><div><dt>Marge avant plafond</dt><dd>10 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>41 visites ouvertes dans les secteurs déclarés, dont 6 compatibles avec la qualification et l’expérience.</p>
+    <p>Solde client insuffisant (5) · Échéance incompatible (1)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Maël Rocherive</strong><small>INT-118</small></div>
+      <p class="month-deficit">0 h 30 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>80 h / 80 h</dd></div><div><dt>Déjà engagé</dt><dd>78 h</dd></div><div><dt>Propositions du mois</dt><dd>1 h 30</dd></div>
+      <div><dt>Total après projet</dt><dd>79 h 30</dd></div><div><dt>Marge avant plafond</dt><dd>0 h 30</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>262 visites ouvertes dans les secteurs déclarés, dont 11 compatibles avec la qualification et l’expérience.</p>
+    <p>Accès au site (10) · Plafond salarié (1)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Élise Valdiane</strong><small>INT-119</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 48 h</dd></div><div><dt>Déjà engagé</dt><dd>38 h</dd></div><div><dt>Propositions du mois</dt><dd>10 h</dd></div>
+      <div><dt>Total après projet</dt><dd>48 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Samy Briseline</strong><small>INT-120</small></div>
+      <p class="month-deficit">11 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 66 h</dd></div><div><dt>Déjà engagé</dt><dd>53 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>53 h</dd></div><div><dt>Marge avant plafond</dt><dd>13 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>72 visites ouvertes dans les secteurs déclarés, dont 0 compatibles avec la qualification et l’expérience.</p>
+    <p>Rechercher dans ce secteur une demande correspondant aux compétences vérifiées de cet intervenant.</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Léa Morivon</strong><small>INT-121</small></div>
+      <p class="month-deficit">2 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>58 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>58 h</dd></div><div><dt>Marge avant plafond</dt><dd>6 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>44 visites ouvertes dans les secteurs déclarés, dont 0 compatibles avec la qualification et l’expérience.</p>
+    <p>Rechercher dans ce secteur une demande correspondant aux compétences vérifiées de cet intervenant.</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Jayden Salmère</strong><small>INT-122</small></div>
+      <p class="month-deficit">3 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 72 h</dd></div><div><dt>Déjà engagé</dt><dd>69 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>69 h</dd></div><div><dt>Marge avant plafond</dt><dd>3 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>41 visites ouvertes dans les secteurs déclarés, dont 4 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (4)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>15 décembre · C-35 · 08:30–10:00 · Confirmer avec INT-122 le changement de plage de travail.</li><li>29 décembre · C-35 · 08:30–10:00 · Confirmer avec INT-122 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Tessa Olivane</strong><small>INT-123</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 50 h</dd></div><div><dt>Déjà engagé</dt><dd>44 h</dd></div><div><dt>Propositions du mois</dt><dd>5 h</dd></div>
+      <div><dt>Total après projet</dt><dd>49 h</dd></div><div><dt>Marge avant plafond</dt><dd>1 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Hugo Montalis</strong><small>INT-124</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 68 h</dd></div><div><dt>Déjà engagé</dt><dd>59 h</dd></div><div><dt>Propositions du mois</dt><dd>8 h</dd></div>
+      <div><dt>Total après projet</dt><dd>67 h</dd></div><div><dt>Marge avant plafond</dt><dd>1 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Lana Doralys</strong><small>INT-125</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 60 h</dd></div><div><dt>Déjà engagé</dt><dd>54 h</dd></div><div><dt>Propositions du mois</dt><dd>6 h</dd></div>
+      <div><dt>Total après projet</dt><dd>60 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Audrey Carélian</strong><small>INT-126</small></div>
+      <p class="month-deficit">0 h 45 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 74 h</dd></div><div><dt>Déjà engagé</dt><dd>65 h</dd></div><div><dt>Propositions du mois</dt><dd>6 h 15</dd></div>
+      <div><dt>Total après projet</dt><dd>71 h 15</dd></div><div><dt>Marge avant plafond</dt><dd>2 h 45</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>55 visites ouvertes dans les secteurs déclarés, dont 4 compatibles avec la qualification et l’expérience.</p>
+    <p>Trajet trop long (4)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Noham Veloria</strong><small>INT-127</small></div>
+      <p class="month-deficit">8 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 52 h</dd></div><div><dt>Déjà engagé</dt><dd>40 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>40 h</dd></div><div><dt>Marge avant plafond</dt><dd>12 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>262 visites ouvertes dans les secteurs déclarés, dont 1 compatibles avec la qualification et l’expérience.</p>
+    <p>Trajet trop long (1)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Ysaline Anseval</strong><small>INT-128</small></div>
+      <p class="month-deficit">9 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>55 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>55 h</dd></div><div><dt>Marge avant plafond</dt><dd>9 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>72 visites ouvertes dans les secteurs déclarés, dont 1 compatibles avec la qualification et l’expérience.</p>
+    <p>Accès au site (1)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Éden Brévalis</strong><small>INT-129</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 62 h</dd></div><div><dt>Déjà engagé</dt><dd>50 h</dd></div><div><dt>Propositions du mois</dt><dd>12 h</dd></div>
+      <div><dt>Total après projet</dt><dd>62 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Jade Silmère</strong><small>INT-130</small></div>
+      <p class="month-deficit">11 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 76 h</dd></div><div><dt>Déjà engagé</dt><dd>61 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>61 h</dd></div><div><dt>Marge avant plafond</dt><dd>15 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>41 visites ouvertes dans les secteurs déclarés, dont 14 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (14)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>15 décembre · C-158 · 08:06–10:06 · Confirmer avec INT-130 le changement de plage de travail.</li><li>18 décembre · C-99 · 09:30–10:45 · Confirmer avec INT-130 le changement de plage de travail.</li><li>22 décembre · C-158 · 08:01–10:01 · Confirmer avec INT-130 le changement de plage de travail.</li><li>25 décembre · C-99 · 09:30–10:45 · Confirmer avec INT-130 le changement de plage de travail.</li><li>29 décembre · C-158 · 08:00–10:00 · Confirmer avec INT-130 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Milo Cordély</strong><small>INT-131</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 48 h</dd></div><div><dt>Déjà engagé</dt><dd>46 h</dd></div><div><dt>Propositions du mois</dt><dd>2 h</dd></div>
+      <div><dt>Total après projet</dt><dd>48 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Nola Bréviane</strong><small>INT-132</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 66 h</dd></div><div><dt>Déjà engagé</dt><dd>61 h</dd></div><div><dt>Propositions du mois</dt><dd>4 h</dd></div>
+      <div><dt>Total après projet</dt><dd>65 h</dd></div><div><dt>Marge avant plafond</dt><dd>1 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Yanis Clarivon</strong><small>INT-133</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>56 h</dd></div><div><dt>Propositions du mois</dt><dd>7 h 30</dd></div>
+      <div><dt>Total après projet</dt><dd>63 h 30</dd></div><div><dt>Marge avant plafond</dt><dd>0 h 30</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Amaya Soléman</strong><small>INT-134</small></div>
+      <p class="month-deficit">5 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 72 h</dd></div><div><dt>Déjà engagé</dt><dd>67 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>67 h</dd></div><div><dt>Marge avant plafond</dt><dd>5 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>55 visites ouvertes dans les secteurs déclarés, dont 0 compatibles avec la qualification et l’expérience.</p>
+    <p>Rechercher dans ce secteur une demande correspondant aux compétences vérifiées de cet intervenant.</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Rémi Savéline</strong><small>INT-135</small></div>
+      <p class="month-deficit">6 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 50 h</dd></div><div><dt>Déjà engagé</dt><dd>42 h</dd></div><div><dt>Propositions du mois</dt><dd>0 h</dd></div>
+      <div><dt>Total après projet</dt><dd>42 h</dd></div><div><dt>Marge avant plafond</dt><dd>8 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>262 visites ouvertes dans les secteurs déclarés, dont 5 compatibles avec la qualification et l’expérience.</p>
+    <p>Accès au site (5)</p>
+    </details></section><section class="panel card"><div class="topline"><strong>Lou Gaïvel</strong><small>INT-136</small></div>
+      <p class="month-deficit">1 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 68 h</dd></div><div><dt>Déjà engagé</dt><dd>57 h</dd></div><div><dt>Propositions du mois</dt><dd>6 h</dd></div>
+      <div><dt>Total après projet</dt><dd>63 h</dd></div><div><dt>Marge avant plafond</dt><dd>5 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>72 visites ouvertes dans les secteurs déclarés, dont 21 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (17) · Solde client insuffisant (4)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>16 décembre · C-92 · 11:30–13:00 · Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</li><li>23 décembre · C-92 · 11:30–13:00 · Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</li><li>30 décembre · C-92 · 11:30–13:00 · Accord du client pour avancer le début de la plage. Accord de INT-136 pour le secteur de la visite.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Kylian Rosémar</strong><small>INT-137</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>60 h / 60 h</dd></div><div><dt>Déjà engagé</dt><dd>52 h</dd></div><div><dt>Propositions du mois</dt><dd>8 h</dd></div>
+      <div><dt>Total après projet</dt><dd>60 h</dd></div><div><dt>Marge avant plafond</dt><dd>0 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Sarah Dorlisse</strong><small>INT-138</small></div>
+      <p class="month-deficit">0 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>72 h / 74 h</dd></div><div><dt>Déjà engagé</dt><dd>63 h</dd></div><div><dt>Propositions du mois</dt><dd>10 h</dd></div>
+      <div><dt>Total après projet</dt><dd>73 h</dd></div><div><dt>Marge avant plafond</dt><dd>1 h</dd></div></dl></section><section class="panel card"><div class="topline"><strong>Camille Avéline</strong><small>INT-139</small></div>
+      <p class="month-deficit">8 h <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>48 h / 52 h</dd></div><div><dt>Déjà engagé</dt><dd>38 h</dd></div><div><dt>Propositions du mois</dt><dd>2 h</dd></div>
+      <div><dt>Total après projet</dt><dd>40 h</dd></div><div><dt>Marge avant plafond</dt><dd>12 h</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>55 visites ouvertes dans les secteurs déclarés, dont 6 compatibles avec la qualification et l’expérience.</p>
+    <p>Équipe incomplète (4) · Trajet trop long (1) · Solde client insuffisant (1)</p>
+    <p><strong>À soumettre dans la simulation combinée avec l’équipe actuelle</strong></p><ul><li>23 décembre · C-193 · 07:00–09:00 · Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</li><li>30 décembre · C-193 · 06:58–08:58 · Obtenir et vérifier le badge de site de INT-111. Confirmer avec INT-111 le changement de plage de travail. Confirmer avec INT-139 le changement de plage de travail.</li></ul></details></section><section class="panel card"><div class="topline"><strong>Éloi Valméris</strong><small>INT-140</small></div>
+      <p class="month-deficit">9 h 30 <small>pour atteindre l’objectif</small></p><dl class="facts">
+      <div><dt>Objectif / plafond</dt><dd>64 h / 64 h</dd></div><div><dt>Déjà engagé</dt><dd>53 h</dd></div><div><dt>Propositions du mois</dt><dd>1 h 30</dd></div>
+      <div><dt>Total après projet</dt><dd>54 h 30</dd></div><div><dt>Marge avant plafond</dt><dd>9 h 30</dd></div></dl><details class="profile-availability"><summary>Pourquoi des heures restent libres</summary><p>44 visites ouvertes dans les secteurs déclarés, dont 1 compatibles avec la qualification et l’expérience.</p>
+    <p>Disponibilité insuffisante (1)</p>
+    </details></section></div></main></html>
